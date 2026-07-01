@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Drive 完全ガイド（初心者向け）</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        hygge: {
+                            bg: '#FAF7F2',       /* リネンホワイト / 優しいペールアイボリー */
+                            card: '#FFFFFF',     /* ホワイト */
+                            text: '#423E3B',     /* チャコールオーク / 暖かみのある墨色 */
+                            woodLight: '#EADFD3',/* 明るいパイン材 / バーチウッド */
+                            woodDark: '#D9C5B2', /* 落ち着いたオーク材 */
+                            accent: '#DEB887',   /* バーリウッド（アクセントカラー） */
+                            accentSoft: '#F3EDE4', /* ふわっとしたベージュ */
+                            sage: '#8FA190',     /* 北欧のセージグリーン（自然を連想させる調和色） */
+                            sageLight: '#EBF0EC',/* 淡いセージグリーン */
+                            gray: '#A9A9A9',     /* ダークグレー */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', '"Noto Sans JP"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* スムーズスクロール */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* 細身で美しいスクロールバー（北欧ミニマル） */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D9C5B2;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #DEB887;
+        }
+        /* ふわっとしたトランジション */
+        .transition-hygge {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-hygge-bg text-hygge-text font-sans antialiased selection:bg-hygge-accent/30 selection:text-hygge-text">
+
+    <!-- ヒーローヘッダー (Hygge & Wood ビジュアル) -->
+    <header class="relative overflow-hidden bg-hygge-card border-b border-hygge-woodLight py-12 md:py-20 px-6">
+        <!-- 自然のゆらぎを想起させるアブストラクトな北欧調のウッドサークル装飾 (SVG) -->
+        <div class="absolute right-0 top-0 h-full w-1/3 opacity-20 pointer-events-none hidden md:block">
+            <svg viewBox="0 0 200 200" class="w-full h-full text-hygge-woodLight" fill="currentColor">
+                <path d="M40,-53C54.7,-43.8,71.3,-35.1,77.7,-21.8C84,-8.5,80.1,9.4,72.4,24.4C64.6,39.4,53,51.6,39.2,60.2C25.4,68.7,9.3,73.6,-6.9,71.5C-23.1,69.4,-39.4,60.2,-52.1,47.4C-64.8,34.6,-73.9,18.1,-75.4,1.1C-76.9,-16,-70.8,-33.5,-59.5,-44C-48.2,-54.5,-31.6,-57.9,-16.8,-63.9C-2.1,-69.9,10.7,-78.5,23.1,-75.6C35.5,-72.7,47.4,-58.3,40,-53Z" transform="translate(130, 100)" />
+            </svg>
+        </div>
+        <div class="absolute left-10 top-10 text-hygge-sage/30">
+            <!-- 小さなヒュッゲキャンドル風SVG -->
+            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v4M12 11v10M9 11h6M10 21h4" />
+            </svg>
+        </div>
+
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 relative z-10">
+            <div class="space-y-4 max-w-xl">
+                <div class="inline-flex items-center gap-2 bg-hygge-sageLight text-hygge-sage px-3 py-1 rounded-full text-xs font-medium tracking-wider">
+                    <i data-lucide="book-open" class="w-3.5 h-3.5"></i> 初心者向けスタートガイド
+                </div>
+                <h1 class="text-3xl md:text-5xl font-normal text-hygge-text tracking-tight leading-tight">
+                    Google Drive <br><span class="font-bold text-hygge-accent">完全使いこなしガイド</span>
+                </h1>
+                <p class="text-sm md:text-base text-hygge-text/80 leading-relaxed font-light">
+                    クラウドストレージを上手に使って、毎日のドキュメント管理をより快適、シンプルに。
+                    おうちの書棚を整えるように、心地よいデジタルスペースを整えましょう。
+                </p>
+                <div class="flex items-center gap-4 pt-2">
+                    <span class="text-xs text-hygge-gray flex items-center gap-1">
+                        <i data-lucide="clock" class="w-3.5 h-3.5"></i> 所要時間 約10分
+                    </span>
+                    <span class="text-xs text-hygge-gray flex items-center gap-1">
+                        <i data-lucide="shield" class="w-3.5 h-3.5"></i> Google公式準拠
+                    </span>
+                </div>
+            </div>
+            
+            <!-- 温かみのある北欧アイコンを配した右側ビジュアル -->
+            <div class="hidden md:flex flex-col items-center bg-[#FAF7F2] p-6 rounded-3xl border border-hygge-woodLight shadow-sm w-72">
+                <div class="relative w-40 h-40 flex items-center justify-center bg-white rounded-2xl shadow-inner border border-hygge-woodLight/50 mb-4">
+                    <svg class="w-20 h-20 text-hygge-accent animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                        <!-- クラウドと木のシルエット調デザイン -->
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 12v6M10 15l2-3 2 3" />
+                    </svg>
+                    <!-- キャンドルを思わせる温かみのある小さな光 -->
+                    <span class="absolute top-4 right-4 text-xs flex items-center gap-1 bg-[#FDFBF7] px-2 py-1 rounded-full text-hygge-sage font-medium border border-hygge-woodLight/30">
+                        🕯️ Hygge
+                    </span>
+                </div>
+                <p class="text-xs text-center text-hygge-text/70 leading-relaxed font-light">
+                    シンプルで、実用的。そしてどこか温かい。あなたのためのパーソナルガイド。
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインレイアウト（左に固定追従目次・右にコンテンツ） -->
+    <main class="max-w-7xl mx-auto px-4 md:px-8 py-10 md:py-16 flex flex-col lg:flex-row gap-10">
+        
+        <!-- 左：追従サイドバーナビゲーション (デスクトップのみ表示、モバイルはドロップダウンに) -->
+        <aside class="w-full lg:w-1/4 shrink-0">
+            <!-- モバイル用のシンプルなアコーディオン目次ヘッダー -->
+            <div class="block lg:hidden bg-white border border-hygge-woodLight rounded-2xl p-4 shadow-sm mb-6">
+                <button onclick="toggleMobileMenu()" class="w-full flex items-center justify-between text-hygge-text font-medium">
+                    <span class="flex items-center gap-2 text-sm">
+                        <i data-lucide="menu" class="w-4 h-4 text-hygge-accent"></i> 📚 もくじを開く/閉じる
+                    </span>
+                    <i data-lucide="chevron-down" id="mobile-menu-arrow" class="w-4 h-4 transition-transform duration-300"></i>
+                </button>
+                <div id="mobile-menu-content" class="hidden mt-4 pt-4 border-t border-hygge-woodLight space-y-2 text-sm">
+                    <a href="#about" class="block py-2 px-3 rounded-xl hover:bg-hygge-accentSoft transition-hygge text-hygge-text">1. Google Drive とは</a>
+                    <a href="#structure" class="block py-2 px-3 rounded-xl hover:bg-hygge-accentSoft transition-hygge text-hygge-text">2. 画面全体の構成</a>
+                    <a href="#sidebar" class="block py-2 px-3 rounded-xl hover:bg-hygge-accentSoft transition-hygge text-hygge-text">3. 左サイドバーの使い方</a>
+                    <a href="#topmenu" class="block py-2 px-3 rounded-xl hover:bg-hygge-accentSoft transition-hygge text-hygge-text">4. 上部メニューの使い方</a>
+                    <a href="#filelist" class="block py-2 px-3 rounded-xl hover:bg-hygge-accentSoft transition-hygge text-hygge-text">5. ファイル一覧の見方</a>
+                    <a href="#operations" class="block py-2 px-3 rounded-xl hover:bg-hygge-accentSoft transition-hygge text-hygge-text">6. ファイル・フォルダ操作</a>
+                    <a href="#sharing" class="block py-2 px-3 rounded-xl hover:bg-hygge-accentSoft transition-hygge text-hygge-text">7. 共有機能</a>
+                    <a href="#practice" class="block py-2 px-3 rounded-xl hover:bg-hygge-accentSoft transition-hygge text-hygge-text">8. 実践例シナリオ</a>
+                    <a href="#faq" class="block py-2 px-3 rounded-xl hover:bg-hygge-accentSoft transition-hygge text-hygge-text">9. よくある質問 (FAQ)</a>
+                </div>
+            </div>
+
+            <!-- デスクトップ用固定サイドバー（スクロール追従） -->
+            <div class="hidden lg:block sticky top-8 bg-white border border-hygge-woodLight rounded-3xl p-6 shadow-sm">
+                <h3 class="text-sm font-semibold text-hygge-gray tracking-widest uppercase mb-4 pb-2 border-b border-hygge-woodLight">
+                    📚 INDEX / 目次
+                </h3>
+                <nav class="space-y-1 text-[13px] font-medium">
+                    <a href="#about" class="flex items-center gap-3 py-2.5 px-4 rounded-xl hover:bg-hygge-accentSoft text-hygge-text transition-hygge">
+                        <span class="w-5 text-center text-hygge-accent">1</span> Google Drive とは
+                    </a>
+                    <a href="#structure" class="flex items-center gap-3 py-2.5 px-4 rounded-xl hover:bg-hygge-accentSoft text-hygge-text transition-hygge">
+                        <span class="w-5 text-center text-hygge-accent">2</span> 画面全体の構成
+                    </a>
+                    <a href="#sidebar" class="flex items-center gap-3 py-2.5 px-4 rounded-xl hover:bg-hygge-accentSoft text-hygge-text transition-hygge">
+                        <span class="w-5 text-center text-hygge-accent">3</span> 左サイドバーの使い方
+                    </a>
+                    <a href="#topmenu" class="flex items-center gap-3 py-2.5 px-4 rounded-xl hover:bg-hygge-accentSoft text-hygge-text transition-hygge">
+                        <span class="w-5 text-center text-hygge-accent">4</span> 上部メニューの使い方
+                    </a>
+                    <a href="#filelist" class="flex items-center gap-3 py-2.5 px-4 rounded-xl hover:bg-hygge-accentSoft text-hygge-text transition-hygge">
+                        <span class="w-5 text-center text-hygge-accent">5</span> ファイル一覧の見方
+                    </a>
+                    <a href="#operations" class="flex items-center gap-3 py-2.5 px-4 rounded-xl hover:bg-hygge-accentSoft text-hygge-text transition-hygge">
+                        <span class="w-5 text-center text-hygge-accent">6</span> 基本的な操作方法
+                    </a>
+                    <a href="#sharing" class="flex items-center gap-3 py-2.5 px-4 rounded-xl hover:bg-hygge-accentSoft text-hygge-text transition-hygge">
+                        <span class="w-5 text-center text-hygge-accent">7</span> 共有機能のしくみ
+                    </a>
+                    <a href="#practice" class="flex items-center gap-3 py-2.5 px-4 rounded-xl hover:bg-hygge-accentSoft text-hygge-text transition-hygge">
+                        <span class="w-5 text-center text-hygge-accent">8</span> 実践活用ストーリー
+                    </a>
+                    <a href="#faq" class="flex items-center gap-3 py-2.5 px-4 rounded-xl hover:bg-hygge-accentSoft text-hygge-text transition-hygge">
+                        <span class="w-5 text-center text-hygge-accent">9</span> よくある質問と解決
+                    </a>
+                </nav>
+
+                <!-- 北欧キャンドルを想起させる温かなお茶目ウィジット -->
+                <div class="mt-8 pt-6 border-t border-hygge-woodLight text-center">
+                    <div class="inline-flex items-center justify-center p-3 bg-hygge-sageLight text-hygge-sage rounded-full mb-3">
+                        <i data-lucide="coffee" class="w-5 h-5"></i>
+                    </div>
+                    <p class="text-[11px] text-hygge-text/75 leading-relaxed font-light">
+                        「Hygge」とは、デンマーク語で「心地よい時間や空間」のこと。リラックスしながら学びましょう。
+                    </p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 右：メインコンテンツコンテンツエリア -->
+        <div class="w-full lg:w-3/4 space-y-16">
+
+            <!-- 1. Google Drive とは -->
+            <section id="about" class="scroll-mt-6 space-y-8 bg-white border border-hygge-woodLight rounded-3xl p-6 md:p-10 shadow-sm relative overflow-hidden">
+                <div class="absolute right-0 top-0 h-2 bg-hygge-accent w-full"></div>
+                
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-hygge-accentSoft flex items-center justify-center text-hygge-accent">
+                        <i data-lucide="info" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs text-hygge-gray tracking-wider uppercase">SECTION 1</span>
+                        <h2 class="text-2xl font-bold tracking-tight text-hygge-text">Google Drive とは？</h2>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-7 space-y-4">
+                        <div class="bg-hygge-bg border-l-4 border-hygge-accent p-4 rounded-r-xl">
+                            <h3 class="font-semibold text-sm text-hygge-text flex items-center gap-2">
+                                🎯 クラウドの中の「あなただけの書斎」
+                            </h3>
+                            <p class="text-xs md:text-sm text-hygge-text/80 leading-relaxed mt-2 font-light">
+                                Google Drive（グーグルドライブ）は、Googleが提供する無料の「インターネット上の保管庫（クラウドストレージ）」です。
+                                スマホでもPCでも、どこからでもアクセスでき、大切なファイルや思い出の写真がいつでもあなたを待っています。
+                            </p>
+                        </div>
+                    </div>
+                    <!-- 特徴を際立たせるミニ図版 -->
+                    <div class="md:col-span-5 bg-hygge-sageLight/50 border border-hygge-sage/20 p-5 rounded-2xl flex flex-col justify-center text-center">
+                        <span class="text-xs text-hygge-sage font-bold tracking-wider mb-2">FREE CAPACITY</span>
+                        <span class="text-4xl font-extrabold text-hygge-sage">15 <span class="text-lg">GB</span></span>
+                        <p class="text-[11px] text-hygge-text/80 mt-2 font-light">
+                            写真、資料、メールが無料でたっぷりと保存できます。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 主な特徴 -->
+                <div class="space-y-4">
+                    <h3 class="text-base font-semibold text-hygge-text flex items-center gap-2">
+                        ✨ 主な6つの特徴
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="flex gap-3 p-4 bg-hygge-bg rounded-2xl border border-hygge-woodLight/40 hover:shadow-sm transition-hygge">
+                            <span class="text-xl">🎁</span>
+                            <div>
+                                <h4 class="font-semibold text-xs text-hygge-text">無料でスタート</h4>
+                                <p class="text-[11px] text-hygge-text/75 leading-relaxed mt-1">最初の15GBまでは完全無料。面倒な手続きもなく手軽に始められます。</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 p-4 bg-hygge-bg rounded-2xl border border-hygge-woodLight/40 hover:shadow-sm transition-hygge">
+                            <span class="text-xl">☁️</span>
+                            <div>
+                                <h4 class="font-semibold text-xs text-hygge-text">パソコンを軽く保つ</h4>
+                                <p class="text-[11px] text-hygge-text/75 leading-relaxed mt-1">ローカルディスクに保存せずクラウドに置くため、お使いの端末がすっきり快適に。</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 p-4 bg-hygge-bg rounded-2xl border border-hygge-woodLight/40 hover:shadow-sm transition-hygge">
+                            <span class="text-xl">🔄</span>
+                            <div>
+                                <h4 class="font-semibold text-xs text-hygge-text">自動ですぐ同期</h4>
+                                <p class="text-[11px] text-hygge-text/75 leading-relaxed mt-1">保存ボタンを押す必要はありません。編集した内容はリアルタイムで自動保存されます。</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 p-4 bg-hygge-bg rounded-2xl border border-hygge-woodLight/40 hover:shadow-sm transition-hygge">
+                            <span class="text-xl">📱</span>
+                            <div>
+                                <h4 class="font-semibold text-xs text-hygge-text">どこからでもアクセス</h4>
+                                <p class="text-[11px] text-hygge-text/75 leading-relaxed mt-1">職場のPC、通勤中のスマホ、自宅のタブレットなど、同じデータにいつでも出会えます。</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 p-4 bg-hygge-bg rounded-2xl border border-hygge-woodLight/40 hover:shadow-sm transition-hygge">
+                            <span class="text-xl">👥</span>
+                            <div>
+                                <h4 class="font-semibold text-xs text-hygge-text">驚くほど簡単な共有</h4>
+                                <p class="text-[11px] text-hygge-text/75 leading-relaxed mt-1">重いファイルをメールに添付する時代は終わり。URLを送るだけで簡単にデータを共有できます。</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 p-4 bg-hygge-bg rounded-2xl border border-hygge-woodLight/40 hover:shadow-sm transition-hygge">
+                            <span class="text-xl">🍃</span>
+                            <div>
+                                <h4 class="font-semibold text-xs text-hygge-text">Googleサービスと一体化</h4>
+                                <p class="text-[11px] text-hygge-text/75 leading-relaxed mt-1">Docs、Sheets、Slidesなど、ビジネスに必須のオフィスアプリとスムーズに連動。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 何ができるのか？のチェックリスト -->
+                <div class="bg-hygge-accentSoft/30 rounded-2xl p-6 border border-hygge-accent/20">
+                    <h3 class="text-sm font-semibold text-hygge-text mb-4 flex items-center gap-2">
+                        💡 Google Drive で実現する「スマートな暮らし」
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-sm">
+                        <div class="flex items-start gap-2 text-hygge-text/90">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-hygge-sage shrink-0 mt-0.5"></i>
+                            <div><strong>ファイルをすっきりクラウド保存</strong> (写真・ドキュメント・動画)</div>
+                        </div>
+                        <div class="flex items-start gap-2 text-hygge-text/90">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-hygge-sage shrink-0 mt-0.5"></i>
+                            <div><strong>直感的フォルダで整理</strong> (プロジェクト別、日付別分類)</div>
+                        </div>
+                        <div class="flex items-start gap-2 text-hygge-text/90">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-hygge-sage shrink-0 mt-0.5"></i>
+                            <div><strong>ワンクリックで他人と共有</strong> (チームで一瞬にして情報共有)</div>
+                        </div>
+                        <div class="flex items-start gap-2 text-hygge-text/90">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-hygge-sage shrink-0 mt-0.5"></i>
+                            <div><strong>複数人でいつでも共同編集</strong> (同時にファイルを更新できる楽しさ)</div>
+                        </div>
+                        <div class="flex items-start gap-2 text-hygge-text/90">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-hygge-sage shrink-0 mt-0.5"></i>
+                            <div><strong>安心の過去バージョン管理</strong> (間違えて上書きしても元通りに)</div>
+                        </div>
+                        <div class="flex items-start gap-2 text-hygge-text/90">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-hygge-sage shrink-0 mt-0.5"></i>
+                            <div><strong>オフラインでの快適編集</strong> (ネット環境がないカフェや飛行機でも)</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. 画面全体の構成 (インタラクティブシミュレーター) -->
+            <section id="structure" class="scroll-mt-6 space-y-8 bg-white border border-hygge-woodLight rounded-3xl p-6 md:p-10 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-hygge-accentSoft flex items-center justify-center text-hygge-accent">
+                        <i data-lucide="layout" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs text-hygge-gray tracking-wider uppercase">SECTION 2</span>
+                        <h2 class="text-2xl font-bold tracking-tight text-hygge-text">画面全体の構成</h2>
+                    </div>
+                </div>
+
+                <p class="text-xs md:text-sm text-hygge-text/80 leading-relaxed font-light">
+                    一見、メニューがたくさん並んでいるように見えるGoogle Driveですが、実はとてもシンプル。
+                    <strong>「左」「上」「中央（一覧）」</strong>の3つの役割だけ覚えましょう！
+                    下のダミー画面をタップして、各役割を確認してみましょう。
+                </p>
+
+                <!-- インタラクティブ・ダミーUIシミュレーター -->
+                <div class="space-y-4">
+                    <div class="text-center md:text-left">
+                        <span class="inline-flex items-center gap-1 bg-hygge-sage/10 text-hygge-sage px-3 py-1 rounded-full text-xs font-semibold">
+                            💡 下のオレンジ色の枠線のエリアにマウスを乗せる（タップする）と、解説が切り替わります！
+                        </span>
+                    </div>
+
+                    <!-- 仮想ブラウザUI -->
+                    <div class="border border-hygge-woodLight rounded-2xl bg-white shadow-md overflow-hidden text-xs transition-all duration-300">
+                        <!-- ブラウザ上部ヘッダー（Hyggeテイスト） -->
+                        <div class="bg-hygge-accentSoft px-4 py-3 border-b border-hygge-woodLight flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-red-300"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-300"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-300"></span>
+                                <span class="font-bold text-hygge-text/80 ml-2 text-[11px] flex items-center gap-1.5">
+                                    <i data-lucide="folder-open" class="w-3.5 h-3.5 text-hygge-accent"></i> Google Drive
+                                </span>
+                            </div>
+                            <!-- 検索バー -->
+                            <div class="hidden md:flex items-center bg-white px-3 py-1 rounded-full border border-hygge-woodLight w-1/2 justify-between cursor-pointer hover:border-hygge-accent transition-hygge">
+                                <span class="text-hygge-gray text-[10px] flex items-center gap-1">
+                                    <i data-lucide="search" class="w-3 h-3 text-hygge-accent"></i> ドライブから回答を得る
+                                </span>
+                                <i data-lucide="sliders-horizontal" class="w-3 h-3 text-hygge-gray"></i>
+                            </div>
+                            <!-- 右側その他メニュー -->
+                            <div class="flex items-center gap-2 text-hygge-text/80">
+                                <i data-lucide="bell" class="w-3.5 h-3.5 cursor-pointer hover:text-hygge-accent"></i>
+                                <i data-lucide="settings" class="w-3.5 h-3.5 cursor-pointer hover:text-hygge-accent"></i>
+                                <div class="w-5 h-5 rounded-full bg-hygge-accent/50 text-[9px] flex items-center justify-center text-white font-bold cursor-pointer">
+                                    👤
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- UIメインコンテンツ -->
+                        <div class="flex flex-col md:flex-row h-[360px] relative">
+                            
+                            <!-- A. 左サイドバー -->
+                            <div onmouseover="highlightArea('sidebar-desc')" class="w-full md:w-1/4 bg-[#FAF7F2] p-3 border-r border-hygge-woodLight flex flex-col justify-between hover:bg-hygge-accentSoft/40 cursor-pointer transition-all duration-200 border-2 border-transparent hover:border-hygge-accent group relative">
+                                <div class="space-y-2">
+                                    <div class="bg-white px-3 py-1.5 rounded-lg border border-hygge-woodLight font-semibold text-hygge-accent flex items-center gap-1 shadow-sm mb-3">
+                                        <span class="text-sm">+</span> 新規作成
+                                    </div>
+                                    <div class="space-y-1 text-[11px]">
+                                        <div class="flex items-center gap-2 py-1 px-2 rounded-md bg-hygge-woodLight/50 font-bold"><i data-lucide="home" class="w-3 h-3 text-hygge-accent"></i> 🏠 ホーム</div>
+                                        <div class="flex items-center gap-2 py-1 px-2 text-hygge-text/70"><i data-lucide="clock-3" class="w-3 h-3"></i> 🕐 履歴</div>
+                                        <div class="flex items-center gap-2 py-1 px-2 text-hygge-text/70"><i data-lucide="folder-kanban" class="w-3 h-3"></i> 📁 プロジェクト</div>
+                                        <div class="flex items-center gap-2 py-1 px-2 text-hygge-text/70"><i data-lucide="users" class="w-3 h-3"></i> 👥 共有アイテム</div>
+                                        <div class="flex items-center gap-2 py-1 px-2 text-hygge-text/70"><i data-lucide="star" class="w-3 h-3"></i> ⭐ スター付き</div>
+                                        <div class="flex items-center gap-2 py-1 px-2 text-hygge-text/70"><i data-lucide="trash-2" class="w-3 h-3"></i> 🗑️ ゴミ箱</div>
+                                    </div>
+                                </div>
+                                <div class="pt-2 border-t border-hygge-woodLight text-[10px] text-hygge-text/70">
+                                    <div class="flex justify-between font-medium mb-1">
+                                        <span>☁️ 容量</span>
+                                        <span>211.9 GB / 2 TB</span>
+                                    </div>
+                                    <div class="w-full bg-hygge-woodLight h-1.5 rounded-full overflow-hidden">
+                                        <div class="bg-hygge-accent h-full w-[35%] rounded-full"></div>
+                                    </div>
+                                </div>
+                                <!-- ガイドバッジ -->
+                                <span class="absolute top-1 right-1 bg-hygge-accent text-white px-1.5 py-0.5 rounded text-[8px] font-bold opacity-0 group-hover:opacity-100 transition-opacity">左サイドバー</span>
+                            </div>
+
+                            <!-- 右側メイン（上部メニュー＋ファイル一覧） -->
+                            <div class="w-full md:w-3/4 flex flex-col">
+                                <!-- B. 上部メニュー -->
+                                <div onmouseover="highlightArea('topmenu-desc')" class="p-3 border-b border-hygge-woodLight bg-white flex flex-wrap items-center gap-2 hover:bg-hygge-accentSoft/30 cursor-pointer transition-all duration-200 border-2 border-transparent hover:border-hygge-accent group relative">
+                                    <span class="font-bold text-hygge-text/80 mr-2 flex items-center gap-1 text-[11px]">
+                                        マイドライブ <i data-lucide="chevron-down" class="w-3 h-3 text-hygge-accent"></i>
+                                    </span>
+                                    <div class="flex gap-1.5">
+                                        <span class="bg-hygge-bg px-2 py-0.5 rounded-full border border-hygge-woodLight text-[10px] text-hygge-text/70">種類 ▼</span>
+                                        <span class="bg-hygge-bg px-2 py-0.5 rounded-full border border-hygge-woodLight text-[10px] text-hygge-text/70">ユーザー ▼</span>
+                                        <span class="bg-hygge-bg px-2 py-0.5 rounded-full border border-hygge-woodLight text-[10px] text-hygge-text/70">最終更新 ▼</span>
+                                    </div>
+                                    <!-- ガイドバッジ -->
+                                    <span class="absolute top-1 right-1 bg-hygge-accent text-white px-1.5 py-0.5 rounded text-[8px] font-bold opacity-0 group-hover:opacity-100 transition-opacity">上部メニュー</span>
+                                </div>
+
+                                <!-- C. ファイル一覧 -->
+                                <div onmouseover="highlightArea('filelist-desc')" class="p-4 flex-1 overflow-y-auto space-y-3 bg-[#FCFAF7] hover:bg-hygge-accentSoft/20 cursor-pointer transition-all duration-200 border-2 border-transparent hover:border-hygge-accent group relative">
+                                    <div class="grid grid-cols-4 text-[10px] text-hygge-gray border-b border-hygge-woodLight pb-1.5 font-bold uppercase tracking-wider">
+                                        <span>📛 名前</span>
+                                        <span>👤 オーナー</span>
+                                        <span>📅 更新日</span>
+                                        <span>📏 サイズ</span>
+                                    </div>
+                                    <div class="space-y-1">
+                                        <div class="grid grid-cols-4 items-center py-1.5 hover:bg-white px-2 rounded-lg text-[11px] text-hygge-text">
+                                            <span class="font-semibold flex items-center gap-1.5">📁 2024年営業計画</span>
+                                            <span>自分</span>
+                                            <span>2024/11/15</span>
+                                            <span class="text-hygge-gray">—</span>
+                                        </div>
+                                        <div class="grid grid-cols-4 items-center py-1.5 hover:bg-white px-2 rounded-lg text-[11px] text-hygge-text">
+                                            <span class="font-semibold flex items-center gap-1.5">📊 営業目標.xlsx</span>
+                                            <span>自分</span>
+                                            <span>2024/12/05</span>
+                                            <span>1.2 MB</span>
+                                        </div>
+                                        <div class="grid grid-cols-4 items-center py-1.5 hover:bg-white px-2 rounded-lg text-[11px] text-hygge-text">
+                                            <span class="font-semibold flex items-center gap-1.5">📄 会議議事録.docx</span>
+                                            <span>山田太郎</span>
+                                            <span>2024/12/10</span>
+                                            <span>320 KB</span>
+                                        </div>
+                                        <div class="grid grid-cols-4 items-center py-1.5 hover:bg-white px-2 rounded-lg text-[11px] text-hygge-text">
+                                            <span class="font-semibold flex items-center gap-1.5">🖼️ キービジュアル.png</span>
+                                            <span>自分</span>
+                                            <span>2024/11/20</span>
+                                            <span>4.5 MB</span>
+                                        </div>
+                                    </div>
+                                    <!-- ガイドバッジ -->
+                                    <span class="absolute top-1 right-1 bg-hygge-accent text-white px-1.5 py-0.5 rounded text-[8px] font-bold opacity-0 group-hover:opacity-100 transition-opacity">ファイル一覧</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- エリア別動的説明パネル -->
+                    <div id="area-description-panel" class="bg-hygge-accentSoft/40 border border-hygge-woodLight rounded-2xl p-5 transition-all duration-300">
+                        <div id="desc-default">
+                            <h4 class="font-bold text-sm text-hygge-text flex items-center gap-1.5 mb-1">
+                                🖱️ 上の仮想画面の各エリアにマウスを重ねてみてください
+                            </h4>
+                            <p class="text-xs text-hygge-text/85 leading-relaxed font-light">
+                                もしくは「左サイドバー」「上部メニュー」「ファイル一覧」にふれると、ここに説明が表示されます。
+                            </p>
+                        </div>
+                        <div id="desc-sidebar" class="hidden">
+                            <h4 class="font-bold text-sm text-hygge-accent flex items-center gap-1.5 mb-2">
+                                <i data-lucide="navigation" class="w-4 h-4"></i> 左サイドバー
+                            </h4>
+                            <p class="text-xs text-hygge-text/85 leading-relaxed font-light">
+                                ここは<strong>「保管庫全体の地図」</strong>です。ホーム画面、フォルダの表示、他のユーザーから共有されたファイル、削除したゴミ箱など、どこに行くかをワンクリックで切り替える場所です。常に左側にいて、あなたを案内します。
+                            </p>
+                        </div>
+                        <div id="desc-topmenu" class="hidden">
+                            <h4 class="font-bold text-sm text-hygge-accent flex items-center gap-1.5 mb-2">
+                                <i data-lucide="sliders-horizontal" class="w-4 h-4"></i> 上部メニュー
+                            </h4>
+                            <p class="text-xs text-hygge-text/85 leading-relaxed font-light">
+                                ここは<strong>「ファイルの絞り込み（ソート & フィルター）器」</strong>です。「スプレッドシートだけを表示したい」「山田さんが作ったファイルを調べたい」「昨日更新したばかりのデータを見つけたい」といったときに、検索をしやすくしてくれます。
+                            </p>
+                        </div>
+                        <div id="desc-filelist" class="hidden">
+                            <h4 class="font-bold text-sm text-hygge-accent flex items-center gap-1.5 mb-2">
+                                <i data-lucide="list" class="w-4 h-4"></i> ファイル一覧
+                            </h4>
+                            <p class="text-xs text-hygge-text/85 leading-relaxed font-light">
+                                ここは<strong>「ファイルが保管されている引き出し」</strong>です。フォルダやファイルが並んでおり、中身を開いたり、右クリックで共有設定をしたり、いらないものを削除したりといった具体的な操作をするメインの領域です。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. 左サイドバーの使い方 -->
+            <section id="sidebar" class="scroll-mt-6 space-y-8 bg-white border border-hygge-woodLight rounded-3xl p-6 md:p-10 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-hygge-accentSoft flex items-center justify-center text-hygge-accent">
+                        <i data-lucide="sidepanel-left" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs text-hygge-gray tracking-wider uppercase">SECTION 3</span>
+                        <h2 class="text-2xl font-bold tracking-tight text-hygge-text">左サイドバーの使い方</h2>
+                    </div>
+                </div>
+
+                <p class="text-xs md:text-sm text-hygge-text/80 leading-relaxed font-light">
+                    左サイドバーをうまく使い分けられるようになると、ファイルを迷子にさせることがなくなります。
+                    各項目の「いつ使うのか」をイメージしてみましょう。
+                </p>
+
+                <!-- 主要メニューの解説アコーディオン/カード -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- ホーム -->
+                    <div class="bg-[#FAF7F2]/40 border border-hygge-woodLight/50 p-5 rounded-2xl space-y-2">
+                        <h3 class="text-xs font-bold text-hygge-text flex items-center gap-2">
+                            <span class="bg-white p-1 rounded border border-hygge-woodLight text-sm">🏠</span> ホーム
+                        </h3>
+                        <p class="text-xs text-hygge-text/80 font-light leading-relaxed">
+                            <strong>何が表示される？：</strong>最近開いたファイル、システムのおすすめ、アクティビティ履歴。<br>
+                            <strong>いつ使う？：</strong>「さっきまで作業していたファイルをすぐに見つけたい」とき。
+                        </p>
+                        <div class="bg-white p-2.5 rounded-xl border border-hygge-woodLight/30 text-[10px] space-y-1">
+                            <div class="text-hygge-gray font-bold">💡 ホームでの表示例</div>
+                            <div class="flex items-center justify-between">
+                                <span>📈 売上レポート.xlsx</span>
+                                <span class="text-[9px] text-hygge-sage bg-hygge-sageLight px-1.5 py-0.2 rounded">1時間前に更新</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 履歴 -->
+                    <div class="bg-[#FAF7F2]/40 border border-hygge-woodLight/50 p-5 rounded-2xl space-y-2">
+                        <h3 class="text-xs font-bold text-hygge-text flex items-center gap-2">
+                            <span class="bg-white p-1 rounded border border-hygge-woodLight text-sm">🕐</span> 履歴
+                        </h3>
+                        <p class="text-xs text-hygge-text/80 font-light leading-relaxed">
+                            <strong>何が表示される？：</strong>ファイルの詳細な更新タイムライン。<br>
+                            <strong>いつ使う？：</strong>「誰がいつどのファイルを編集したか」「過去の状態に戻したい」とき。
+                        </p>
+                        <div class="bg-white p-2.5 rounded-xl border border-hygge-woodLight/30 text-[10px] space-y-1">
+                            <div class="text-hygge-gray font-bold">👤 変更履歴</div>
+                            <div class="text-hygge-text/70">10:30 山田太郎 が編集</div>
+                            <div class="text-hygge-text/70">09:15 佐藤花子 が作成</div>
+                        </div>
+                    </div>
+
+                    <!-- 共有ドライブ -->
+                    <div class="bg-[#FAF7F2]/40 border border-hygge-woodLight/50 p-5 rounded-2xl space-y-2">
+                        <h3 class="text-xs font-bold text-hygge-text flex items-center gap-2">
+                            <span class="bg-white p-1 rounded border border-hygge-woodLight text-sm">🔗</span> 共有ドライブ
+                        </h3>
+                        <p class="text-xs text-hygge-text/80 font-light leading-relaxed">
+                            <strong>マイドライブとの違い：</strong><br>
+                            マイドライブは「自分の部屋の棚」、共有ドライブは「オフィスの共有棚」です。チーム全員で共同管理する際に使います。
+                        </p>
+                        <!-- 比較ミニ表 -->
+                        <table class="w-full text-[9px] bg-white rounded-lg overflow-hidden border border-hygge-woodLight/30">
+                            <thead>
+                                <tr class="bg-hygge-accentSoft/30 text-hygge-text/80">
+                                    <th class="p-1 border-b border-r border-hygge-woodLight/30">項目</th>
+                                    <th class="p-1 border-b border-r border-hygge-woodLight/30">マイドライブ</th>
+                                    <th class="p-1 border-b border-hygge-woodLight/30">共有ドライブ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="p-1 border-b border-r border-hygge-woodLight/30 font-bold">所有者</td>
+                                    <td class="p-1 border-b border-r border-hygge-woodLight/30">個人</td>
+                                    <td class="p-1 border-b border-hygge-woodLight/30">チーム全体</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- スター付き -->
+                    <div class="bg-[#FAF7F2]/40 border border-hygge-woodLight/50 p-5 rounded-2xl space-y-2">
+                        <h3 class="text-xs font-bold text-hygge-text flex items-center gap-2">
+                            <span class="bg-white p-1 rounded border border-hygge-woodLight text-sm">⭐</span> スター付き
+                        </h3>
+                        <p class="text-xs text-hygge-text/80 font-light leading-relaxed">
+                            <strong>何が表示される？：</strong>自分で星マーク（⭐）を付けた重要なファイルやフォルダ。<br>
+                            <strong>いつ使う？：</strong>「毎日アクセスするお気に入りフォルダ」に素早くアクセスしたいとき。
+                        </p>
+                        <div class="bg-white p-2.5 rounded-xl border border-hygge-woodLight/30 text-[10px] text-hygge-text/70 italic">
+                            💡 星の付け方：ファイルを右クリック ＞「スターを追加」で完了！
+                        </div>
+                    </div>
+
+                    <!-- ゴミ箱 -->
+                    <div class="bg-[#FAF7F2]/40 border border-hygge-woodLight/50 p-5 rounded-2xl space-y-2">
+                        <h3 class="text-xs font-bold text-hygge-text flex items-center gap-2">
+                            <span class="bg-white p-1 rounded border border-hygge-woodLight text-sm">🗑️</span> ゴミ箱
+                        </h3>
+                        <p class="text-xs text-hygge-text/80 font-light leading-relaxed">
+                            <strong>特徴：</strong>削除したファイルが一時保存されます。<br>
+                            <strong>保存期間：</strong>30日間。30日を過ぎると完全に消えてしまいますが、それまではいつでも安全に復元可能です。
+                        </p>
+                    </div>
+
+                    <!-- 保存容量 -->
+                    <div class="bg-[#FAF7F2]/40 border border-hygge-woodLight/50 p-5 rounded-2xl space-y-2">
+                        <h3 class="text-xs font-bold text-hygge-text flex items-center gap-2">
+                            <span class="bg-white p-1 rounded border border-hygge-woodLight text-sm">☁️</span> 保存容量
+                        </h3>
+                        <p class="text-xs text-hygge-text/80 font-light leading-relaxed">
+                            <strong>容量を整理・確保するHyggeメソッド：</strong><br>
+                            1. 定期的にゴミ箱を空にする。<br>
+                            2. 不要な「動画」や「容量の大きな画像」を見つけて整理。<br>
+                            3. 月額¥250〜の「Google One」で余裕ある容量に拡張する。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. 上部メニューの使い方 -->
+            <section id="topmenu" class="scroll-mt-6 space-y-8 bg-white border border-hygge-woodLight rounded-3xl p-6 md:p-10 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-hygge-accentSoft flex items-center justify-center text-hygge-accent">
+                        <i data-lucide="plus" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs text-hygge-gray tracking-wider uppercase">SECTION 4</span>
+                        <h2 class="text-2xl font-bold tracking-tight text-hygge-text">上部メニューの使い方</h2>
+                    </div>
+                </div>
+
+                <!-- ➕ 新規ボタン -->
+                <div class="bg-hygge-bg/50 border border-hygge-woodLight rounded-2xl p-6 space-y-4">
+                    <h3 class="text-base font-semibold text-hygge-text flex items-center gap-2">
+                        <span class="bg-hygge-accent text-white w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold shadow-sm">+</span>
+                        「新規」ボタンから広がる、デジタルものづくり
+                    </h3>
+                    <p class="text-xs md:text-sm text-hygge-text/80 font-light leading-relaxed">
+                        左上にある「➕ 新規」ボタンをクリックすると、様々なファイルや整理用フォルダをその場で作り出すことができます。
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                        <div class="bg-white p-4 rounded-xl border border-hygge-woodLight/40 hover:border-hygge-accent transition-hygge text-center">
+                            <span class="text-xl">📄</span>
+                            <h4 class="font-bold text-xs mt-2 text-hygge-text">Google ドキュメント</h4>
+                            <p class="text-[10px] text-hygge-text/70 mt-1">企画書・報告書などのテキスト書類</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-hygge-woodLight/40 hover:border-hygge-accent transition-hygge text-center">
+                            <span class="text-xl">📊</span>
+                            <h4 class="font-bold text-xs mt-2 text-hygge-text">Google スプレッドシート</h4>
+                            <p class="text-[10px] text-hygge-text/70 mt-1">家計簿、売上管理などの表計算</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-hygge-woodLight/40 hover:border-hygge-accent transition-hygge text-center">
+                            <span class="text-xl">📈</span>
+                            <h4 class="font-bold text-xs mt-2 text-hygge-text">Google スライド</h4>
+                            <p class="text-[10px] text-hygge-text/70 mt-1">スライド発表用プレゼンテーション資料</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-hygge-woodLight/40 hover:border-hygge-accent transition-hygge text-center">
+                            <span class="text-xl">📋</span>
+                            <h4 class="font-bold text-xs mt-2 text-hygge-text">Google フォーム</h4>
+                            <p class="text-[10px] text-hygge-text/70 mt-1">イベント参加やアンケートフォーム</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-hygge-woodLight/40 hover:border-hygge-accent transition-hygge text-center">
+                            <span class="text-xl">📁</span>
+                            <h4 class="font-bold text-xs mt-2 text-hygge-text">新規フォルダ</h4>
+                            <p class="text-[10px] text-hygge-text/70 mt-1">散らばったファイルを整理する箱</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-hygge-woodLight/40 hover:border-hygge-accent transition-hygge text-center flex flex-col justify-center">
+                            <span class="text-xl">📤</span>
+                            <h4 class="font-bold text-xs mt-1 text-hygge-text">ファイルのアップロード</h4>
+                            <p class="text-[10px] text-hygge-text/70 mt-0.5">PCからファイルを取り込み保存</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- フィルター(種類/ユーザー/最終更新) -->
+                <div class="space-y-4">
+                    <h3 class="text-base font-semibold text-hygge-text flex items-center gap-2">
+                        🔍 優秀なコンシェルジュ：フィルター機能の使い方
+                    </h3>
+                    <p class="text-xs md:text-sm text-hygge-text/80 font-light leading-relaxed">
+                        「あれ？どこのフォルダにスプレッドシート置いたっけ？」
+                        そんな時は慌てずに、上部メニューにあるフィルターボタンを押してみましょう。
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-hygge-sageLight/40 p-4 rounded-2xl border border-hygge-sage/10 text-xs">
+                            <div class="font-bold text-hygge-sage mb-1">種類 ▼ で絞り込む</div>
+                            <p class="text-hygge-text/75 font-light">「PDF」「スプレッドシート」「画像」などを選ぶと、その種類のファイルだけが表示されます。</p>
+                        </div>
+                        <div class="bg-hygge-sageLight/40 p-4 rounded-2xl border border-hygge-sage/10 text-xs">
+                            <div class="font-bold text-hygge-sage mb-1">ユーザー ▼ で絞り込む</div>
+                            <p class="text-hygge-text/75 font-light">「自分が作成したもの」「山田さんが送ってくれたもの」など、作った人を基準に絞り込めます。</p>
+                        </div>
+                        <div class="bg-hygge-sageLight/40 p-4 rounded-2xl border border-hygge-sage/10 text-xs">
+                            <div class="font-bold text-hygge-sage mb-1">最終更新 ▼ でソートする</div>
+                            <p class="text-hygge-text/75 font-light">「最近触った順番」「名前の順」など並び替えができるので、作業の続きに戻るのが一瞬です。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. ファイル一覧の見方 -->
+            <section id="filelist" class="scroll-mt-6 space-y-8 bg-white border border-hygge-woodLight rounded-3xl p-6 md:p-10 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-hygge-accentSoft flex items-center justify-center text-hygge-accent">
+                        <i data-lucide="eye" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs text-hygge-gray tracking-wider uppercase">SECTION 5</span>
+                        <h2 class="text-2xl font-bold tracking-tight text-hygge-text">ファイル一覧の見方</h2>
+                    </div>
+                </div>
+
+                <p class="text-xs md:text-sm text-hygge-text/80 leading-relaxed font-light">
+                    一覧に並んだファイルたちは、その見た目（アイコン）から中身を予測することができます。
+                    北欧のミニマルデザインのように、直感的に見分けられるアイコンのガイドラインです。
+                </p>
+
+                <!-- アイコン一覧テーブル（北欧ウッド風スタイル） -->
+                <div class="overflow-hidden border border-hygge-woodLight rounded-2xl shadow-sm">
+                    <table class="w-full text-left border-collapse text-xs md:text-sm">
+                        <thead>
+                            <tr class="bg-hygge-accentSoft/40 text-hygge-text">
+                                <th class="p-3 font-semibold border-b border-hygge-woodLight w-1/5 text-center">アイコン</th>
+                                <th class="p-3 font-semibold border-b border-hygge-woodLight w-1/3">ファイル種別</th>
+                                <th class="p-3 font-semibold border-b border-hygge-woodLight font-light">説明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="hover:bg-hygge-bg/40">
+                                <td class="p-3 text-center border-b border-hygge-woodLight font-bold text-lg">📁</td>
+                                <td class="p-3 border-b border-hygge-woodLight font-semibold">フォルダ</td>
+                                <td class="p-3 border-b border-hygge-woodLight text-hygge-text/80 font-light">書類をまとめて整理する。色を変えて目立たせることも可能。</td>
+                            </tr>
+                            <tr class="hover:bg-hygge-bg/40">
+                                <td class="p-3 text-center border-b border-hygge-woodLight font-bold text-lg">📄</td>
+                                <td class="p-3 border-b border-hygge-woodLight font-semibold">Google Docs (ドキュメント)</td>
+                                <td class="p-3 border-b border-hygge-woodLight text-hygge-text/80 font-light">文章を書く、共同で議事録を編集する。Wordに該当。</td>
+                            </tr>
+                            <tr class="hover:bg-hygge-bg/40">
+                                <td class="p-3 text-center border-b border-hygge-woodLight font-bold text-lg">📊</td>
+                                <td class="p-3 border-b border-hygge-woodLight font-semibold">Google Sheets (スプレッドシート)</td>
+                                <td class="p-3 border-b border-hygge-woodLight text-hygge-text/80 font-light">数値、リスト、売上集計などの作成。Excelに該当。</td>
+                            </tr>
+                            <tr class="hover:bg-hygge-bg/40">
+                                <td class="p-3 text-center border-b border-hygge-woodLight font-bold text-lg">📑</td>
+                                <td class="p-3 border-b border-hygge-woodLight font-semibold">PDF ファイル</td>
+                                <td class="p-3 border-b border-hygge-woodLight text-hygge-text/80 font-light">レイアウトが崩れない配布用の資料や領収書。</td>
+                            </tr>
+                            <tr class="hover:bg-hygge-bg/40">
+                                <td class="p-3 text-center border-b border-hygge-woodLight font-bold text-lg">🖼️ / 🎥</td>
+                                <td class="p-3 border-b border-hygge-woodLight font-semibold">画像 / 動画</td>
+                                <td class="p-3 border-b border-hygge-woodLight text-hygge-text/80 font-light">高画質な写真や撮影データ。プレビュー再生が可能。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 右クリック（または⋮）のシークレット機能 -->
+                <div class="bg-hygge-bg/50 border border-hygge-woodLight/50 rounded-2xl p-5 space-y-3 text-xs">
+                    <h4 class="font-bold text-hygge-text flex items-center gap-2">
+                        <i data-lucide="menu-square" class="w-4 h-4 text-hygge-accent"></i> 右クリック（その他メニュー「⋮」）でできる魔法
+                    </h4>
+                    <p class="text-hygge-text/85 leading-relaxed font-light">
+                        各ファイルの右端にある「⋮」や、ファイル名の上で右クリックすると、ファイルを一瞬で操作するメニューが開きます。
+                    </p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-[10px] md:text-xs">
+                        <div class="bg-white p-2 rounded border border-hygge-woodLight/40">📁 <strong>開く:</strong> 内容の表示</div>
+                        <div class="bg-white p-2 rounded border border-hygge-woodLight/40">🔗 <strong>リンクコピー:</strong> 共有用URL</div>
+                        <div class="bg-white p-2 rounded border border-hygge-woodLight/40">📥 <strong>ダウンロード:</strong> PCへ保存</div>
+                        <div class="bg-white p-2 rounded border border-hygge-woodLight/40">🗑️ <strong>削除:</strong> ゴミ箱へ移動</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. ファイル・フォルダ操作 -->
+            <section id="operations" class="scroll-mt-6 space-y-8 bg-white border border-hygge-woodLight rounded-3xl p-6 md:p-10 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-hygge-accentSoft flex items-center justify-center text-hygge-accent">
+                        <i data-lucide="mouse-pointer-click" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs text-hygge-gray tracking-wider uppercase">SECTION 6</span>
+                        <h2 class="text-2xl font-bold tracking-tight text-hygge-text">ファイル・フォルダ操作</h2>
+                    </div>
+                </div>
+
+                <p class="text-xs md:text-sm text-hygge-text/80 leading-relaxed font-light">
+                    Google Drive内での基本的な操作方法をマスターしましょう。操作はPCのデスクトップとほぼ同様で非常にカンタンです。
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- フォルダの作成 -->
+                    <div class="border border-hygge-woodLight/60 p-5 rounded-2xl space-y-3 bg-white">
+                        <div class="text-xs font-bold text-hygge-accent flex items-center gap-1.5">
+                            <i data-lucide="folder-plus" class="w-4 h-4"></i> 📁 フォルダを新しく作成する
+                        </div>
+                        <ol class="text-xs text-hygge-text/85 space-y-2 list-decimal list-inside font-light leading-relaxed">
+                            <li>画面左上にある <strong>「➕ 新規」</strong> ボタンをクリック。</li>
+                            <li>表示されたメニューから <strong>「📁 フォルダ」</strong> を選択。</li>
+                            <li>「2024年度営業計画」など分かりやすいフォルダ名を入力。</li>
+                            <li><strong>「作成」</strong> を押すと、画面に新しいフォルダが出現します。</li>
+                        </ol>
+                    </div>
+
+                    <!-- ファイルをアップロード -->
+                    <div class="border border-hygge-woodLight/60 p-5 rounded-2xl space-y-3 bg-white">
+                        <div class="text-xs font-bold text-hygge-accent flex items-center gap-1.5">
+                            <i data-lucide="upload-cloud" class="w-4 h-4"></i> 📄 パソコンからファイルをアップロード
+                        </div>
+                        <ol class="text-xs text-hygge-text/85 space-y-2 list-decimal list-inside font-light leading-relaxed">
+                            <li>左上の <strong>「➕ 新規」</strong> ボタンをクリック。</li>
+                            <li><strong>「ファイルのアップロード」</strong> を選択。</li>
+                            <li>お使いのPC内のアップロードしたいファイルを選択。</li>
+                            <li>ドラッグ＆ドロップでも、直接Google Driveの画面内へ引っ張ってくるだけで瞬時に取り込まれます。</li>
+                        </ol>
+                    </div>
+
+                    <!-- ダウンロード -->
+                    <div class="border border-hygge-woodLight/60 p-5 rounded-2xl space-y-3 bg-white">
+                        <div class="text-xs font-bold text-hygge-accent flex items-center gap-1.5">
+                            <i data-lucide="download-cloud" class="w-4 h-4"></i> 📥 ファイルをパソコンへダウンロード
+                        </div>
+                        <ol class="text-xs text-hygge-text/85 space-y-2 list-decimal list-inside font-light leading-relaxed">
+                            <li>ダウンロードしたいファイルを見つける。</li>
+                            <li>ファイルを <strong>右クリック（または「⋮」ボタン）</strong>。</li>
+                            <li><strong>「ダウンロード」</strong> を選択。</li>
+                            <li>Google DocsやSheetsは、自動的にMicrosoft Office形式（.docxや.xlsx）やPDFに変換してダウンロードが可能です。</li>
+                        </ol>
+                    </div>
+
+                    <!-- 移動と名前変更 -->
+                    <div class="border border-hygge-woodLight/60 p-5 rounded-2xl space-y-3 bg-white">
+                        <div class="text-xs font-bold text-hygge-accent flex items-center gap-1.5">
+                            <i data-lucide="pencil" class="w-4 h-4"></i> 🔄 移動 & 📝 名前変更
+                        </div>
+                        <div class="space-y-3 text-xs text-hygge-text/85 font-light leading-relaxed">
+                            <p>
+                                <strong>移動：</strong> ファイルを動かしたいフォルダへドラッグ＆ドロップ（引っ張って離す）するだけでカンタンに片づけが完了します。
+                            </p>
+                            <p>
+                                <strong>名前変更：</strong> ファイルを右クリック ＞「名前を変更」を選ぶか、ファイル名をダブルクリックして新しい名前を入力しましょう。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. 共有機能 -->
+            <section id="sharing" class="scroll-mt-6 space-y-8 bg-white border border-hygge-woodLight rounded-3xl p-6 md:p-10 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-hygge-accentSoft flex items-center justify-center text-hygge-accent">
+                        <i data-lucide="share-2" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs text-hygge-gray tracking-wider uppercase">SECTION 7</span>
+                        <h2 class="text-2xl font-bold tracking-tight text-hygge-text">共有機能のしくみ</h2>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-8 space-y-4">
+                        <h3 class="text-base font-semibold text-hygge-text">
+                            📬 面倒なファイル送信からの「自由」
+                        </h3>
+                        <p class="text-xs md:text-sm text-hygge-text/80 font-light leading-relaxed">
+                            Google Driveの醍醐味は、この<strong>共有機能</strong>にあります。
+                            自分のデータを他の人に渡すとき、何百MBものファイルを何通もメール送信する手間はありません。
+                            あなたがコピーしたたった一行の「URL（リンク）」が、相手とファイルを繋ぐ心地よい小道になります。
+                        </p>
+                    </div>
+                    <div class="md:col-span-4 bg-hygge-sageLight/50 p-4 rounded-2xl border border-hygge-sage/10 text-center">
+                        <span class="text-lg">🕯️ Hygge Tip</span>
+                        <p class="text-[10px] text-hygge-text/80 mt-1 font-light">
+                            全員が同じ最新データを常に見つめられる。それだけで、お互いの信頼がさらに心地よく高まります。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 共有方法の解説ステップ -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-bold text-hygge-text">🔗 3つの手軽な共有アプローチ</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                        <div class="bg-hygge-bg/50 border border-hygge-woodLight/50 p-4 rounded-2xl space-y-2">
+                            <div class="font-bold text-hygge-accent flex items-center gap-1.5">
+                                <span class="bg-white w-5 h-5 rounded-full flex items-center justify-center text-[10px] border border-hygge-woodLight shadow-sm">1</span>
+                                メールアドレスで指定
+                            </div>
+                            <p class="text-hygge-text/75 font-light leading-relaxed">
+                                特定の特定の人（山田さんなど）のメールアドレスを入れて指定共有。最も安全性が高い共有方法です。相手の受信トレイに通知メールが届きます。
+                            </p>
+                        </div>
+                        <div class="bg-hygge-bg/50 border border-hygge-woodLight/50 p-4 rounded-2xl space-y-2">
+                            <div class="font-bold text-hygge-accent flex items-center gap-1.5">
+                                <span class="bg-white w-5 h-5 rounded-full flex items-center justify-center text-[10px] border border-hygge-woodLight shadow-sm">2</span>
+                                リンク（URL）で渡す
+                            </div>
+                            <p class="text-hygge-text/75 font-light leading-relaxed">
+                                「リンクをコピー」し、チャットやメールで誰にでも一発共有。メールアドレスがわからない複数人への共有にも非常に便利です。
+                            </p>
+                        </div>
+                        <div class="bg-hygge-bg/50 border border-hygge-woodLight/50 p-4 rounded-2xl space-y-2">
+                            <div class="font-bold text-hygge-accent flex items-center gap-1.5">
+                                <span class="bg-white w-5 h-5 rounded-full flex items-center justify-center text-[10px] border border-hygge-woodLight shadow-sm">3</span>
+                                共有範囲の限定（公開）
+                            </div>
+                            <p class="text-hygge-text/75 font-light leading-relaxed">
+                                誰でもアクセスできるようにするか、Google Classroomなどを経由して特定のグループに公開するかを選択できます。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 権限レベルの設定(閲覧・コメント・編集) -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-bold text-hygge-text">🔐 適切な「権限（セキュリティ）」を贈る</h4>
+                    <p class="text-xs md:text-sm text-hygge-text/80 font-light leading-relaxed">
+                        共有する際は、相手が「どこまで手を加えられるか」を決めることができます。
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                        <!-- 閲覧者 -->
+                        <div class="bg-white border-t-4 border-hygge-gray p-4 rounded-b-2xl shadow-sm space-y-1">
+                            <span class="text-hygge-gray font-bold">閲覧者 (Viewer)</span>
+                            <p class="text-[11px] text-hygge-text/80 font-light leading-relaxed">
+                                <strong>できること：</strong> 見ること、ダウンロードすること。<br>
+                                <strong>できないこと：</strong> 編集すること、勝手に誰かと共有すること。<br>
+                                <span class="text-hygge-sage">💡 顧客向け提案書に最適です。</span>
+                            </p>
+                        </div>
+                        <!-- コメント可 -->
+                        <div class="bg-white border-t-4 border-hygge-accent p-4 rounded-b-2xl shadow-sm space-y-1">
+                            <span class="text-hygge-accent font-bold">コメント可 (Commenter)</span>
+                            <p class="text-[11px] text-hygge-text/80 font-light leading-relaxed">
+                                <strong>できること：</strong> 見ること、アドバイスやコメントの吹き出しを追加すること。<br>
+                                <strong>できないこと：</strong> 本文の書き換え。<br>
+                                <span class="text-hygge-sage">💡 上司や同僚からのフィードバック集めに最適。</span>
+                            </p>
+                        </div>
+                        <!-- 編集者 -->
+                        <div class="bg-white border-t-4 border-hygge-sage p-4 rounded-b-2xl shadow-sm space-y-1">
+                            <span class="text-hygge-sage font-bold">編集者 (Editor)</span>
+                            <p class="text-[11px] text-hygge-text/80 font-light leading-relaxed">
+                                <strong>できること：</strong> 文章の追加・編集、削除、他の誰かとの再共有などすべて可能。<br>
+                                <span class="text-hygge-sage">💡 チームメンバー同士の共同プロジェクトに。</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. 実践例シナリオ -->
+            <section id="practice" class="scroll-mt-6 space-y-8 bg-white border border-hygge-woodLight rounded-3xl p-6 md:p-10 shadow-sm relative overflow-hidden">
+                <div class="absolute right-0 top-0 h-2 bg-hygge-sage w-full"></div>
+                
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-hygge-sageLight flex items-center justify-center text-hygge-sage">
+                        <i data-lucide="compass" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs text-hygge-gray tracking-wider uppercase">SECTION 8</span>
+                        <h2 class="text-2xl font-bold tracking-tight text-hygge-text">暮らしに役立つ4つの実践例</h2>
+                    </div>
+                </div>
+
+                <p class="text-xs md:text-sm text-hygge-text/80 leading-relaxed font-light">
+                    操作や共有がわかったら、実際の日常シーンを例にして使ってみましょう。
+                    北欧の暮らしのように、シンプルで実用的なシナリオです。
+                </p>
+
+                <!-- タブ切り替え式実践シナリオ -->
+                <div class="space-y-6">
+                    <!-- タブヘッド -->
+                    <div class="flex flex-wrap gap-2 border-b border-hygge-woodLight pb-2">
+                        <button onclick="switchTab('scenario1')" id="tab-scenario1" class="tab-btn px-4 py-2 text-xs font-semibold rounded-xl bg-hygge-accent text-white transition-hygge shadow-sm">
+                            📁 1. プロジェクト共有
+                        </button>
+                        <button onclick="switchTab('scenario2')" id="tab-scenario2" class="tab-btn px-4 py-2 text-xs font-semibold rounded-xl bg-hygge-bg text-hygge-text/70 hover:bg-hygge-accentSoft transition-hygge">
+                            💼 2. 顧客への提案書送付
+                        </button>
+                        <button onclick="switchTab('scenario3')" id="tab-scenario3" class="tab-btn px-4 py-2 text-xs font-semibold rounded-xl bg-hygge-bg text-hygge-text/70 hover:bg-hygge-accentSoft transition-hygge">
+                            👥 3. チーム同時議事録
+                        </button>
+                        <button onclick="switchTab('scenario4')" id="tab-scenario4" class="tab-btn px-4 py-2 text-xs font-semibold rounded-xl bg-hygge-bg text-hygge-text/70 hover:bg-hygge-accentSoft transition-hygge">
+                            📦 4. スッキリ大掃除（整理）
+                        </button>
+                    </div>
+
+                    <!-- タブボディ -->
+                    <div id="tab-contents-container" class="space-y-4">
+                        
+                        <!-- シナリオ1 -->
+                        <div id="content-scenario1" class="tab-panel space-y-4">
+                            <div class="bg-hygge-bg/40 border border-hygge-woodLight p-5 rounded-2xl space-y-3">
+                                <h4 class="font-bold text-sm text-hygge-text">目標：チームで「2024年営業計画」プロジェクトを円滑管理</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                                    <div class="bg-white p-3 rounded-xl border border-hygge-woodLight/40">
+                                        <div class="font-bold text-hygge-accent mb-1">Step 1：フォルダ作成</div>
+                                        <p class="font-light text-hygge-text/80">「➕ 新規」から「フォルダ」を作成。「2024年営業計画」と名前をつけます。</p>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-xl border border-hygge-woodLight/40">
+                                        <div class="font-bold text-hygge-accent mb-1">Step 2：ファイル格納</div>
+                                        <p class="font-light text-hygge-text/80">作成したフォルダ内で「スプレッドシート（営業目標）」を作り編集を始めます。</p>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-xl border border-hygge-woodLight/40">
+                                        <div class="font-bold text-hygge-accent mb-1">Step 3：まとめて共有</div>
+                                        <p class="font-light text-hygge-text/80">フォルダ自体を右クリック ＞「共有」でメンバーのメールアドレスを「編集者」で招待。</p>
+                                    </div>
+                                </div>
+                                <div class="bg-hygge-sageLight/50 p-3 rounded-xl border border-hygge-sage/20 text-xs text-hygge-sage">
+                                    <strong>✨ 達成できること：</strong> フォルダごと共有されるため、今後の追加資料も自動で全員に共有される「スマート本棚」が完成します。
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- シナリオ2 -->
+                        <div id="content-scenario2" class="tab-panel hidden space-y-4">
+                            <div class="bg-hygge-bg/40 border border-hygge-woodLight p-5 rounded-2xl space-y-3">
+                                <h4 class="font-bold text-sm text-hygge-text">目標：作成した提案書を顧客に美しく、安全に見てもらう</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                                    <div class="bg-white p-3 rounded-xl border border-hygge-woodLight/40">
+                                        <div class="font-bold text-hygge-accent mb-1">Step 1：スライド作成</div>
+                                        <p class="font-light text-hygge-text/80">「➕ 新規」から「Google スライド」を作成。企画を整えます。</p>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-xl border border-hygge-woodLight/40">
+                                        <div class="font-bold text-hygge-accent mb-1">Step 2：共有の設定</div>
+                                        <p class="font-light text-hygge-text/80">右上の「共有」から、アクセス許可を「閲覧者」に指定します。（編集防止のため）</p>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-xl border border-hygge-woodLight/40">
+                                        <div class="font-bold text-hygge-accent mb-1">Step 3：顧客にリンク送付</div>
+                                        <p class="font-light text-hygge-text/80">「リンクをコピー」し、メールやチャットで取引先へスマートに送信します。</p>
+                                    </div>
+                                </div>
+                                <div class="bg-hygge-sageLight/50 p-3 rounded-xl border border-hygge-sage/20 text-xs text-hygge-sage">
+                                    <strong>✨ 達成できること：</strong> 送信後も誤字脱字があれば自分のドライブで直すだけで相手にも即時反映！「再送の手間」をゼロにします。
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- シナリオ3 -->
+                        <div id="content-scenario3" class="tab-panel hidden space-y-4">
+                            <div class="bg-hygge-bg/40 border border-hygge-woodLight p-5 rounded-2xl space-y-3">
+                                <h4 class="font-bold text-sm text-hygge-text">目標：複数人で同時にオンライン会議の議事録を作成</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                                    <div class="bg-white p-3 rounded-xl border border-hygge-woodLight/40">
+                                        <div class="font-bold text-hygge-accent mb-1">Step 1：ドキュメント用意</div>
+                                        <p class="font-light text-hygge-text/80">「➕ 新規」から「Google ドキュメント」を立ち上げます。</p>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-xl border border-hygge-woodLight/40">
+                                        <div class="font-bold text-hygge-accent mb-1">Step 2：全員編集者に設定</div>
+                                        <p class="font-light text-hygge-text/80">参加するチーム全員に、共有で「編集者」権限を割り当てます。</p>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-xl border border-hygge-woodLight/40">
+                                        <div class="font-bold text-hygge-accent mb-1">Step 3：会議中同時入力</div>
+                                        <p class="font-light text-hygge-text/80">「アジェンダ1は山田」「アジェンダ2は佐藤」のように同時に書き込みを進めます。</p>
+                                    </div>
+                                </div>
+                                <div class="bg-hygge-sageLight/50 p-3 rounded-xl border border-hygge-sage/20 text-xs text-hygge-sage">
+                                    <strong>✨ 達成できること：</strong> 会議が終わるころには全員の手によって「完璧な議事録」がすでにできあがっています。自動変更履歴で安心です。
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- シナリオ4 -->
+                        <div id="content-scenario4" class="tab-panel hidden space-y-4">
+                            <div class="bg-hygge-bg/40 border border-hygge-woodLight p-5 rounded-2xl space-y-3">
+                                <h4 class="font-bold text-sm text-hygge-text">目標：完了した過去のプロジェクトをアーカイブへ片づける</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                                    <div class="bg-white p-3 rounded-xl border border-hygge-woodLight/40">
+                                        <div class="font-bold text-hygge-accent mb-1">Step 1：片付け用箱づくり</div>
+                                        <p class="font-light text-hygge-text/80">「アーカイブ_2024」という大きなフォルダを新規作成します。</p>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-xl border border-hygge-woodLight/40">
+                                        <div class="font-bold text-hygge-accent mb-1">Step 2：ドラッグ＆整理</div>
+                                        <p class="font-light text-hygge-text/80">すでに完了して眠っているQ1計画や過去の営業報告書を、一気にドラッグして投入！</p>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-xl border border-hygge-woodLight/40">
+                                        <div class="font-bold text-hygge-accent mb-1">Step 3：いつでも検索可能</div>
+                                        <p class="font-light text-hygge-text/80">表のメインスペースから見えなくなりますが、検索窓からいつでも呼び出せます。</p>
+                                    </div>
+                                </div>
+                                <div class="bg-hygge-sageLight/50 p-3 rounded-xl border border-hygge-sage/20 text-xs text-hygge-sage">
+                                    <strong>✨ 達成できること：</strong> 日常のワークスペースがいつも整理整頓されて「目に入る情報がすっきり美しい」北欧風の快適さを保てます。
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- フォルダ構造のベストプラクティス -->
+                <div class="border border-hygge-woodLight rounded-2xl p-6 bg-hygge-bg/30">
+                    <h3 class="text-xs font-bold text-hygge-text mb-4 uppercase tracking-wider text-center md:text-left">
+                        📂 すっきり美しく保つフォルダ構造のセオリー
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs md:text-sm font-light">
+                        <div class="p-4 bg-white rounded-xl border border-hygge-sage/20">
+                            <span class="inline-block bg-hygge-sageLight text-hygge-sage px-2 py-0.5 rounded text-[10px] font-bold mb-2">🍀 良い整理の例（階層がシンプル）</span>
+                            <pre class="font-mono text-[11px] text-hygge-text/80 leading-relaxed bg-hygge-bg/30 p-2.5 rounded border border-hygge-woodLight/30">
+Google Drive
+├── 2024年プロジェクト
+│   ├── Q1営業計画
+│   ├── Q2営業計画
+│   └── Q3営業計画
+├── 2023年アーカイブ (完了フォルダ)
+└── 個人ファイル</pre>
+                        </div>
+                        <div class="p-4 bg-white rounded-xl border border-red-200">
+                            <span class="inline-block bg-red-50 text-red-500 px-2 py-0.5 rounded text-[10px] font-bold mb-2">⚠️ 乱雑になりがちな例（並びがバラバラ）</span>
+                            <pre class="font-mono text-[11px] text-hygge-text/80 leading-relaxed bg-hygge-bg/30 p-2.5 rounded border border-hygge-woodLight/30">
+Google Drive
+├── ファイル1 (未整理)
+├── ファイル2 (最新版?)
+├── ファイル3 (コピー)
+├── フォルダA
+├── フォルダB
+└── フォルダC</pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. よくある質問 (FAQ) -->
+            <section id="faq" class="scroll-mt-6 space-y-8 bg-white border border-hygge-woodLight rounded-3xl p-6 md:p-10 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-hygge-accentSoft flex items-center justify-center text-hygge-accent">
+                        <i data-lucide="help-circle" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs text-hygge-gray tracking-wider uppercase">SECTION 9</span>
+                        <h2 class="text-2xl font-bold tracking-tight text-hygge-text">よくある質問 (FAQ)</h2>
+                    </div>
+                </div>
+
+                <p class="text-xs md:text-sm text-hygge-text/80 leading-relaxed font-light">
+                    操作でつまずいたときに、すぐに役立つレスキューガイドです。穏やかに確認してみましょう。
+                </p>
+
+                <!-- アコーディオン -->
+                <div class="space-y-4">
+                    
+                    <!-- Q1 -->
+                    <div class="border border-hygge-woodLight rounded-2xl overflow-hidden bg-white shadow-sm">
+                        <button onclick="toggleFaq('faq-1')" class="w-full text-left p-4 md:p-5 flex justify-between items-center text-hygge-text hover:bg-hygge-accentSoft/30 transition-hygge">
+                            <span class="font-bold text-xs md:text-sm flex items-start gap-2">
+                                <span class="text-hygge-accent">Q1.</span> ファイルが迷子になって見つかりません。
+                            </span>
+                            <i data-lucide="chevron-down" id="faq-1-arrow" class="w-4 h-4 text-hygge-accent transition-transform duration-300"></i>
+                        </button>
+                        <div id="faq-1-content" class="hidden p-5 border-t border-hygge-woodLight bg-hygge-bg/20 text-xs md:text-sm text-hygge-text/85 font-light leading-relaxed space-y-2">
+                            <p>まずは以下のステップを上から順番にお試しください：</p>
+                            <ol class="list-decimal list-inside space-y-1">
+                                <li>画面最上部の<strong>「🔍 検索窓」</strong>に、ファイル名の一部を入力して全体から探す。</li>
+                                <li><strong>「種類▼（フィルター）」</strong>で、「スプレッドシートのみ」などの形式で絞り込む。</li>
+                                <li>左メニューの<strong>「🗑️ ゴミ箱」</strong>を開き、間違えて消していないか確認する。</li>
+                                <li>他人が作成したものであれば、左メニュー<strong>「👥 共有アイテム」</strong>を探す。</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="border border-hygge-woodLight rounded-2xl overflow-hidden bg-white shadow-sm">
+                        <button onclick="toggleFaq('faq-2')" class="w-full text-left p-4 md:p-5 flex justify-between items-center text-hygge-text hover:bg-hygge-accentSoft/30 transition-hygge">
+                            <span class="font-bold text-xs md:text-sm flex items-start gap-2">
+                                <span class="text-hygge-accent">Q2.</span> 「保存容量がいっぱいです」と警告が出ました。
+                            </span>
+                            <i data-lucide="chevron-down" id="faq-2-arrow" class="w-4 h-4 text-hygge-accent transition-transform duration-300"></i>
+                        </button>
+                        <div id="faq-2-content" class="hidden p-5 border-t border-hygge-woodLight bg-hygge-bg/20 text-xs md:text-sm text-hygge-text/85 font-light leading-relaxed space-y-2">
+                            <p>次の4つのアプローチで容量をスリムに整えましょう：</p>
+                            <ol class="list-decimal list-inside space-y-1">
+                                <li><strong>ゴミ箱を空にする：</strong> ゴミ箱に置くだけでは容量は減りません。右上の「ゴミ箱を空にする」で完全に消去します。</li>
+                                <li><strong>大容量の動画などを整理する：</strong> 容量欄（左メニュー）をクリックすると、重いファイル順にソートして一瞬で不要なものを見つけ出せます。</li>
+                                <li><strong>不要な古いファイルを圧縮する：</strong> パソコンに一度ダウンロードして整理し、不要なものを退避させます。</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="border border-hygge-woodLight rounded-2xl overflow-hidden bg-white shadow-sm">
+                        <button onclick="toggleFaq('faq-3')" class="w-full text-left p-4 md:p-5 flex justify-between items-center text-hygge-text hover:bg-hygge-accentSoft/30 transition-hygge">
+                            <span class="font-bold text-xs md:text-sm flex items-start gap-2">
+                                <span class="text-hygge-accent">Q3.</span> 間違えて過去のファイルを削除してしまいました。
+                            </span>
+                            <i data-lucide="chevron-down" id="faq-3-arrow" class="w-4 h-4 text-hygge-accent transition-transform duration-300"></i>
+                        </button>
+                        <div id="faq-3-content" class="hidden p-5 border-t border-hygge-woodLight bg-hygge-bg/20 text-xs md:text-sm text-hygge-text/85 font-light leading-relaxed space-y-2">
+                            <p><strong>30日以内であれば100%復元が可能です。</strong></p>
+                            <p>左の「🗑️ ゴミ箱」を開き、削除してしまったファイルの上で<strong>右クリック ＞「復元」</strong>をクリックしてください。
+                            削除する前の、元の場所（フォルダ）に自動的に帰ってきます。30日を過ぎると完全に消去されるためお早めに。</p>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="border border-hygge-woodLight rounded-2xl overflow-hidden bg-white shadow-sm">
+                        <button onclick="toggleFaq('faq-4')" class="w-full text-left p-4 md:p-5 flex justify-between items-center text-hygge-text hover:bg-hygge-accentSoft/30 transition-hygge">
+                            <span class="font-bold text-xs md:text-sm flex items-start gap-2">
+                                <span class="text-hygge-accent">Q4.</span> 誰がどのようにファイルを直したかを知ることはできますか？
+                            </span>
+                            <i data-lucide="chevron-down" id="faq-4-arrow" class="w-4 h-4 text-hygge-accent transition-transform duration-300"></i>
+                        </button>
+                        <div id="faq-4-content" class="hidden p-5 border-t border-hygge-woodLight bg-hygge-bg/20 text-xs md:text-sm text-hygge-text/85 font-light leading-relaxed space-y-2">
+                            <p>Google Drive内のアプリ（ドキュメント、スプレッドシートなど）には、自動ですべての変更が記録される「タイムマシン機能」が付いています。</p>
+                            <p>ファイルの上部にある<strong>「ファイル」 ＞ 「バージョン履歴」 ＞ 「バージョン履歴を表示」</strong>をクリックすると、右側に今までの変更履歴が並びます。いつ、誰がどの部分を修正したかを美しく色分けして確認でき、ワンクリックでその過去の状態に戻すことも可能です。</p>
+                        </div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="border border-hygge-woodLight rounded-2xl overflow-hidden bg-white shadow-sm">
+                        <button onclick="toggleFaq('faq-5')" class="w-full text-left p-4 md:p-5 flex justify-between items-center text-hygge-text hover:bg-hygge-accentSoft/30 transition-hygge">
+                            <span class="font-bold text-xs md:text-sm flex items-start gap-2">
+                                <span class="text-hygge-accent">Q5.</span> インターネットがない場所（オフライン）でも編集できますか？
+                            </span>
+                            <i data-lucide="chevron-down" id="faq-5-arrow" class="w-4 h-4 text-hygge-accent transition-transform duration-300"></i>
+                        </button>
+                        <div id="faq-5-content" class="hidden p-5 border-t border-hygge-woodLight bg-hygge-bg/20 text-xs md:text-sm text-hygge-text/85 font-light leading-relaxed space-y-2">
+                            <p>はい、事前に簡単な準備をするだけで、オフライン（飛行機の機内など）で編集できます。</p>
+                            <ol class="list-decimal list-inside space-y-1">
+                                <li>編集したいファイルを右クリック。</li>
+                                <li><strong>「オフラインで使用可能にする」</strong> のスイッチをオンにします。</li>
+                                <li>これでネット接続がない場所でも編集が進められ、次回ネットに繋がった瞬間にクラウド側へ自動同期されます。</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-white border-t border-hygge-woodLight py-12 px-6 mt-20 text-center">
+        <div class="max-w-3xl mx-auto space-y-4">
+            <div class="inline-flex items-center justify-center p-3 bg-hygge-accentSoft text-hygge-accent rounded-full mb-2">
+                🕯️
+            </div>
+            <p class="text-sm font-semibold text-hygge-text">
+                心地よく、スマートなファイル管理のある日々を。
+            </p>
+            <p class="text-xs text-hygge-gray font-light max-w-md mx-auto leading-relaxed">
+                このガイドブックは、北欧デザインの精神（実用性・機能美・心安らぐ居心地）に基づいて設計されました。
+                あなただけの「書棚」が快適に保たれますように。
+            </p>
+            <div class="pt-6 text-[10px] text-hygge-gray border-t border-hygge-woodLight/50">
+                &copy; 2026 Google Drive 完全ガイド (Hygge Edition). All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript & インタラクティブ実装 -->
+    <script>
+        // Lucideアイコンの初期化
+        lucide.createIcons();
+
+        // 画面構成シミュレーターのホバーエリア強調スクリプト
+        function highlightArea(id) {
+            // いったんすべてのエリア説明を非表示に
+            document.getElementById('desc-default').classList.add('hidden');
+            document.getElementById('desc-sidebar').classList.add('hidden');
+            document.getElementById('desc-topmenu').classList.add('hidden');
+            document.getElementById('desc-filelist').classList.add('hidden');
+
+            // 該当の説明を表示
+            if (id === 'sidebar-desc') {
+                document.getElementById('desc-sidebar').classList.remove('hidden');
+            } else if (id === 'topmenu-desc') {
+                document.getElementById('desc-topmenu').classList.remove('hidden');
+            } else if (id === 'filelist-desc') {
+                document.getElementById('desc-filelist').classList.remove('hidden');
+            } else {
+                document.getElementById('desc-default').classList.remove('hidden');
+            }
+        }
+
+        // 実践例タブ切り替え機能
+        function switchTab(scenarioId) {
+            // 全タブボタンをデフォルト状態に
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-hygge-accent', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-hygge-bg', 'text-hygge-text/70');
+            });
+
+            // 全タブコンテンツを非表示に
+            const panels = document.querySelectorAll('.tab-panel');
+            panels.forEach(panel => {
+                panel.classList.add('hidden');
+            });
+
+            // 選択されたタブボタンをハイライト
+            const activeBtn = document.getElementById(`tab-${scenarioId}`);
+            activeBtn.classList.remove('bg-hygge-bg', 'text-hygge-text/70');
+            activeBtn.classList.add('bg-hygge-accent', 'text-white', 'shadow-sm');
+
+            // 選択されたコンテンツを表示
+            const activePanel = document.getElementById(`content-${scenarioId}`);
+            activePanel.classList.remove('hidden');
+        }
+
+        // FAQアコーディオン機能
+        function toggleFaq(id) {
+            const content = document.getElementById(`${id}-content`);
+            const arrow = document.getElementById(`${id}-arrow`);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                arrow.classList.add('rotate-180');
+            } else {
+                content.classList.add('hidden');
+                arrow.classList.remove('rotate-180');
+            }
+        }
+
+        // モバイル用目次のトグル
+        function toggleMobileMenu() {
+            const content = document.getElementById('mobile-menu-content');
+            const arrow = document.getElementById('mobile-menu-arrow');
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                arrow.classList.add('rotate-180');
+            } else {
+                content.classList.add('hidden');
+                arrow.classList.remove('rotate-180');
+            }
+        }
+    </script>
+</body>
+</html>
